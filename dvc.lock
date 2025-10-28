@@ -1,0 +1,89 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m mlops_project_team39.data.preprocess --input 
+      data/raw/student_entry_performance_modified.csv --output_numerical 
+      data/processed/df_numerical.csv --output_categorical 
+      data/processed/df_categorical.csv
+    deps:
+    - path: data/raw/student_entry_performance_modified.csv
+      hash: md5
+      md5: b91baf83958108d7dacf1b3c5798cb4d
+      size: 57818
+    - path: mlops_project_team39/data/preprocess.py
+      hash: md5
+      md5: 041da1551d406997dd69e6a764da8128
+      size: 3035
+    outs:
+    - path: data/processed/df_categorical.csv
+      hash: md5
+      md5: 1ac320768d19b1e80327b77c10732ce2
+      size: 52290
+    - path: data/processed/df_numerical.csv
+      hash: md5
+      md5: 151d8c45eb0cc6e7817c5ade24b5d2fd
+      size: 5633
+  split_data:
+    cmd: python -m mlops_project_team39.data.split_data --categorical 
+      data/processed/df_categorical.csv --numerical 
+      data/processed/df_numerical.csv --output_dir data/processed
+    deps:
+    - path: data/processed/df_categorical.csv
+      hash: md5
+      md5: 1ac320768d19b1e80327b77c10732ce2
+      size: 52290
+    - path: data/processed/df_numerical.csv
+      hash: md5
+      md5: 151d8c45eb0cc6e7817c5ade24b5d2fd
+      size: 5633
+    - path: mlops_project_team39/data/split_data.py
+      hash: md5
+      md5: f845d442a9349659f4ccabac5922f370
+      size: 1604
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: c2940de875488e1421371074d87448d0
+      size: 10681
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 2b362391cfd4a6d3c362eee0cc32849a
+      size: 31622
+    - path: data/processed/X_val.csv
+      hash: md5
+      md5: 5e50414c7ae7206042bbf4f41acc0339
+      size: 10585
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: b28c40879c79078de9509c394b41c4f1
+      size: 1083
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 5e97cdfe5b3e9f2f1d125093027e2011
+      size: 3219
+    - path: data/processed/y_val.csv
+      hash: md5
+      md5: 3fb6dca13ecf962beebc16bfc79957fb
+      size: 1083
+  train_rf:
+    cmd: python -m mlops_project_team39.modeling.train_rf --X_train 
+      data/processed/X_train.csv --y_train data/processed/y_train.csv 
+      --output_dir data/processed/rf
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 2b362391cfd4a6d3c362eee0cc32849a
+      size: 31622
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 5e97cdfe5b3e9f2f1d125093027e2011
+      size: 3219
+    - path: mlops_project_team39/modeling/train_rf.py
+      hash: md5
+      md5: 00fdd5ccd9f1acb2408443c89cc522fc
+      size: 5411
+    outs:
+    - path: data/processed/rf/rf_cv_results.csv
+      hash: md5
+      md5: 81d3a0898eda308710c4a219e73b11cc
+      size: 37911

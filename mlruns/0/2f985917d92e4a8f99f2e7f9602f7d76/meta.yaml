@@ -1,0 +1,15 @@
+artifact_uri: file:///home/sagemaker-user/cookie-test/mlops-project-team39/mlruns/0/2f985917d92e4a8f99f2e7f9602f7d76/artifacts
+end_time: null
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 2f985917d92e4a8f99f2e7f9602f7d76
+run_name: RandomForest
+run_uuid: 2f985917d92e4a8f99f2e7f9602f7d76
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761615615075
+status: 1
+tags: []
+user_id: sagemaker-user

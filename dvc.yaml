@@ -1,0 +1,32 @@
+stages:
+  preprocess:
+    cmd: python -m mlops_project_team39.data.preprocess --input data/raw/student_entry_performance_modified.csv --output_numerical data/processed/df_numerical.csv --output_categorical data/processed/df_categorical.csv
+    deps:
+      - mlops_project_team39/data/preprocess.py
+      - data/raw/student_entry_performance_modified.csv
+    outs:
+      - data/processed/df_numerical.csv
+      - data/processed/df_categorical.csv
+
+  split_data:
+    cmd: python -m mlops_project_team39.data.split_data --categorical data/processed/df_categorical.csv --numerical data/processed/df_numerical.csv --output_dir data/processed
+    deps:
+      - mlops_project_team39/data/split_data.py
+      - data/processed/df_categorical.csv
+      - data/processed/df_numerical.csv
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_val.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_val.csv
+      - data/processed/y_test.csv
+
+  train_rf:
+    cmd: python -m mlops_project_team39.modeling.train_rf --X_train data/processed/X_train.csv --y_train data/processed/y_train.csv --output_dir data/processed/rf
+    deps:
+      - mlops_project_team39/modeling/train_rf.py
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+    outs:
+      - data/processed/rf/rf_cv_results.csv

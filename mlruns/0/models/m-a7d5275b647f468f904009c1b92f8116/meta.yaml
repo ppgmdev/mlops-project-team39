@@ -1,0 +1,10 @@
+artifact_location: file:///home/sagemaker-user/cookie-test/mlops-project-team39/mlruns/0/models/m-a7d5275b647f468f904009c1b92f8116/artifacts
+creation_timestamp: 1761616818766
+experiment_id: '0'
+last_updated_timestamp: 1761616821239
+model_id: m-a7d5275b647f468f904009c1b92f8116
+model_type: null
+name: RandomForest_model
+source_run_id: d8d4344472f446d099afd286576169f4
+status: 2
+status_message: null
